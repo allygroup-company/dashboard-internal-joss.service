@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Dashboard internal program endorse Joss Service: monitoring konten, performa sales, dan estimasi insentif.">
+  <title>Joss Service | Dashboard Internal Endorse</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Sprite ikon -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-video" viewBox="0 0 24 24"><rect x="2" y="5" width="14" height="14" rx="3"/><path d="M16 10l6-3v10l-6-3z"/></symbol>
+      <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.7a3.5 3.5 0 010 6.6M18 14.4c2.2.6 3.5 2.6 3.5 5.6"/></symbol>
+      <symbol id="i-eye" viewBox="0 0 24 24"><path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M7.5 12.5l3 3 6-6.5"/></symbol>
+      <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5S3 15 3 8.8A4.8 4.8 0 0112 6.6a4.8 4.8 0 019 2.2C21 15 12 20.5 12 20.5z"/></symbol>
+      <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 4.5h16a1.5 1.5 0 011.5 1.5v10a1.5 1.5 0 01-1.5 1.5H9.5L5 21v-3.5H4A1.5 1.5 0 012.5 16V6A1.5 1.5 0 014 4.5z"/></symbol>
+      <symbol id="i-door" viewBox="0 0 24 24"><path d="M5 21V4.5A1.5 1.5 0 016.5 3h9A1.5 1.5 0 0117 4.5V21"/><path d="M3 21h18M13.5 12v.01"/></symbol>
+      <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.5 6.5a4 4 0 005 5l-1 1-2-2-8.8 8.8a2 2 0 01-2.8-2.8L12.7 7.7l-2-2 1-1a4 4 0 002.8 1.8z"/></symbol>
+      <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M14.8 9.2c-.5-1-1.5-1.5-2.8-1.5-1.6 0-2.7.8-2.7 2s1 1.7 2.7 2.1 2.9.9 2.9 2.2-1.2 2.2-2.9 2.2c-1.4 0-2.5-.6-3-1.7M12 6v1.7M12 16.7V18"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 14.5A8.5 8.5 0 019.5 3.5a8.5 8.5 0 1011 11z"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10.5l5 5 5-5M4 20h16"/></symbol>
+      <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 12a8 8 0 112.6 5.9M4 5v5h5"/></symbol>
+      <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 006.4 0l3-3a4.5 4.5 0 00-6.4-6.4l-1 1M14 10a4.5 4.5 0 00-6.4 0l-3 3a4.5 4.5 0 006.4 6.4l1-1"/></symbol>
+      <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 01-10 0zM7 6H3.5v1.5A3.5 3.5 0 007 11M17 6h3.5v1.5A3.5 3.5 0 0117 11M12 14v4M8 21h8M9 18h6"/></symbol>
+      <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l2.2 6.3L21 12l-6.8 2.7L12 21l-2.2-6.3L3 12l6.8-2.7z"/></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6M12 7.5v.01"/></symbol>
+    </defs>
+  </svg>
+
+  <div class="scroll-progress" id="progress" aria-hidden="true"></div>
+  <div class="bg-blobs" aria-hidden="true"><span></span><span></span><span></span></div>
+
+  <header class="topbar" id="topbar">
+    <a class="brand" href="#dashboard" aria-label="Joss Service, ke bagian atas">
+      <span class="logo">JS</span>
+      <span class="brand-text"><strong>Joss Service</strong><small>Internal Endorse</small></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Navigasi utama">
+      <a href="#dashboard" class="active">Dashboard</a>
+      <a href="#konten">Data Konten</a>
+      <a href="#sales">Rekap Sales</a>
+      <a href="#panduan">Panduan</a>
+    </nav>
+    <div class="top-actions">
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Ganti tema">
+        <svg class="ic ic-moon"><use href="#i-moon"/></svg>
+        <svg class="ic ic-sun"><use href="#i-sun"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Buka menu" aria-expanded="false">
+        <svg class="ic ic-open"><use href="#i-menu"/></svg>
+        <svg class="ic ic-shut"><use href="#i-close"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= DASHBOARD ================= -->
+    <section id="dashboard" class="section">
+      <div class="hero">
+        <p class="eyebrow">Program pilot endorse sales</p>
+        <h1>Dashboard Internal <span class="grad">Endorse</span></h1>
+        <p class="lead" id="heroLead">Memuat ringkasan data</p>
+        <div class="hero-chips" id="heroChips"></div>
+
+        <div class="source" id="source" data-state="sample">
+          <span class="dot" aria-hidden="true"></span>
+          <span class="src-text" id="srcText" role="status" aria-live="polite">Memuat sumber data</span>
+          <button class="btn ghost" id="srcRefresh" type="button" hidden><svg class="ic"><use href="#i-reset"/></svg>Segarkan</button>
+          <button class="btn" id="srcBtn" type="button">Hubungkan Google Sheets</button>
+        </div>
+        <div class="source-panel" id="srcPanel" hidden>
+          <label for="srcInput">Link atau ID Google Sheets</label>
+          <div class="src-row">
+            <input type="text" id="srcInput" placeholder="https://docs.google.com/spreadsheets/d/..." autocomplete="off" spellcheck="false">
+            <button class="btn" id="srcConnect" type="button">Hubungkan</button>
+            <button class="btn ghost" id="srcDisconnect" type="button">Putuskan</button>
+          </div>
+          <p class="src-hint" id="srcHint"></p>
+          <ol class="src-steps">
+            <li>Unggah file Excel ke Google Drive dan buka sebagai Google Sheets (File, Simpan sebagai Google Sheets).</li>
+            <li>Klik Bagikan, ubah akses umum menjadi "Siapa saja yang memiliki link" dengan peran Pelihat.</li>
+            <li>Pertahankan nama sheet "Data Konten" dan "Rekap Sales" dengan header di baris 4. Format kolom tanggal sebagai yyyy-mm-dd.</li>
+            <li>Tempel link spreadsheet di atas. Data diperbarui otomatis tiap menit.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="kpi-grid" id="kpiGrid"></div>
+
+      <div class="grid-2">
+        <article class="card reveal" id="cardSales">
+          <header class="card-head">
+            <h2>Views per Sales</h2>
+            <span class="muted small">Views sementara</span>
+          </header>
+          <div class="bars" id="barsSales"></div>
+        </article>
+
+        <article class="card reveal" id="cardFunnel">
+          <header class="card-head">
+            <h2>Alur dari Views ke Transaksi</h2>
+            <span class="muted small">Dibanding total views</span>
+          </header>
+          <div class="bars" id="barsFunnel"></div>
+        </article>
+      </div>
+
+      <div class="grid-3">
+        <article class="card reveal">
+          <header class="card-head"><h2>Jenis Konten</h2><span class="muted small">Jumlah video</span></header>
+          <div class="donut-wrap" id="donutPilar"></div>
+        </article>
+        <article class="card reveal">
+          <header class="card-head"><h2>Status Verifikasi</h2><span class="muted small">Jumlah video</span></header>
+          <div class="donut-wrap" id="donutStatus"></div>
+        </article>
+        <article class="card reveal">
+          <header class="card-head"><h2>Engagement Rate</h2><span class="muted small">Per konten</span></header>
+          <div class="bars" id="barsER"></div>
+        </article>
+      </div>
+
+      <div class="grid-2 sim-row">
+        <article class="card reveal" id="highlights">
+          <header class="card-head"><h2>Sorotan</h2><span class="muted small">Dihitung otomatis</span></header>
+          <div class="highlight-list" id="highlightList"></div>
+        </article>
+
+        <article class="card reveal">
+          <header class="card-head"><h2>Simulasi Insentif</h2><span class="muted small">Ubah aturan, hasil langsung berubah</span></header>
+          <div class="sim-form">
+            <label>Insentif per kelipatan views
+              <span class="input-wrap"><em>Rp</em><input type="number" id="cfgRate" min="0" step="1000" inputmode="numeric"></span>
+            </label>
+            <label>Kelipatan views valid
+              <span class="input-wrap"><input type="number" id="cfgPer" min="1" step="100" inputmode="numeric"><em>views</em></span>
+            </label>
+            <label>Batas maksimal per video
+              <span class="input-wrap"><em>Rp</em><input type="number" id="cfgCap" min="0" step="10000" inputmode="numeric"></span>
+            </label>
+          </div>
+          <div class="sim-result">
+            <div>
+              <span class="muted small">Jika semua konten terverifikasi</span>
+              <strong id="simAll">Rp0</strong>
+            </div>
+            <button class="btn ghost" id="cfgReset" type="button"><svg class="ic"><use href="#i-reset"/></svg>Kembalikan aturan awal</button>
+          </div>
+        </article>
+      </div>
+
+      <aside class="note reveal" id="catatan">
+        <svg class="ic"><use href="#i-info"/></svg>
+        <div>
+          <h3>Catatan</h3>
+          <p>Skema pilot: Rp10.000 per 1.000 views valid, maksimal Rp100.000 per video. Views dihitung setelah verifikasi hari ke-7. Pembayaran tetap menunggu persetujuan manajemen.</p>
+        </div>
+      </aside>
+    </section>
+
+    <!-- ================= DATA KONTEN ================= -->
+    <section id="konten" class="section">
+      <header class="section-head reveal">
+        <p class="eyebrow">Monitoring</p>
+        <h2>Data Konten</h2>
+        <p class="lead">Satu baris untuk setiap konten. Ubah status verifikasi pada tabel untuk melihat dampaknya ke views valid dan insentif.</p>
+      </header>
+
+      <div class="toolbar reveal">
+        <label class="search">
+          <svg class="ic"><use href="#i-search"/></svg>
+          <input type="search" id="q" placeholder="Cari sales, store, hook, akun" autocomplete="off">
+        </label>
+        <select id="fSales" aria-label="Filter sales"></select>
+        <select id="fPlatform" aria-label="Filter platform"></select>
+        <select id="fStatus" aria-label="Filter status"></select>
+        <label class="switch">
+          <input type="checkbox" id="allCols">
+          <span class="track"></span>
+          <span>Semua kolom</span>
+        </label>
+        <button class="btn" id="exportBtn" type="button"><svg class="ic"><use href="#i-download"/></svg>Unduh CSV</button>
+        <button class="btn ghost" id="resetStatus" type="button" hidden><svg class="ic"><use href="#i-reset"/></svg>Reset status</button>
+      </div>
+
+      <p class="sim-banner reveal" id="simBanner" hidden>Status yang diubah di sini hanya simulasi dan tersimpan di browser ini. File Excel asli tidak berubah.</p>
+
+      <div class="table-card reveal">
+        <div class="table-scroll">
+          <table class="data-table" id="tbl">
+            <thead></thead>
+            <tbody></tbody>
+            <tfoot></tfoot>
+          </table>
+        </div>
+        <p class="empty" id="emptyMsg" hidden>Tidak ada konten yang cocok dengan filter.</p>
+      </div>
+    </section>
+
+    <!-- ================= REKAP SALES ================= -->
+    <section id="sales" class="section">
+      <header class="section-head reveal">
+        <p class="eyebrow">Performa</p>
+        <h2>Rekap Sales</h2>
+        <p class="lead">Ringkasan tiap sales dihitung dari data konten, diurutkan berdasarkan views.</p>
+      </header>
+      <div class="sales-grid" id="salesGrid"></div>
+
+      <div class="table-card reveal rekap-table">
+        <div class="table-scroll">
+          <table class="data-table" id="rekapTbl">
+            <thead></thead>
+            <tbody></tbody>
+            <tfoot></tfoot>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PANDUAN ================= -->
+    <section id="panduan" class="section">
+      <header class="section-head reveal">
+        <p class="eyebrow">Cara kerja</p>
+        <h2>Panduan Pengisian Laporan</h2>
+        <p class="lead">Sembilan langkah dari pendaftaran sales sampai evaluasi program.</p>
+      </header>
+      <div class="steps" id="steps"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Joss Service | Dashboard Internal Endorse</p>
+    <p class="muted small" id="footNote"></p>
+  </footer>
+
+  <div class="tip" id="tip" role="tooltip" hidden></div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
